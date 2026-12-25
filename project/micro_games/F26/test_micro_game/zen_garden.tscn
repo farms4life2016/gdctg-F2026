@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bv5pq8fmyas5x"]
+
+[ext_resource type="Script" uid="uid://b056ugdoq2ea7" path="res://micro_games/F26/test_micro_game/zen_garden.gd" id="1_2432q"]
+[ext_resource type="Texture2D" uid="uid://byx33ectwk1dr" path="res://micro_games/F26/test_micro_game/zengarden.jpg" id="2_the3f"]
+
+[node name="ZenGarden" type="Node2D" unique_id=116471102]
+script = ExtResource("1_2432q")
+spacing = null
+offset = null
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1173998473]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="MockupBackground" type="TextureRect" parent="ColorRect" unique_id=1627900902]
+self_modulate = Color(1, 1, 1, 0.49803922)
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_the3f")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slots" type="Node2D" parent="." unique_id=1207221579]
