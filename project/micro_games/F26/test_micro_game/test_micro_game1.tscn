@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bpmm3we5jintr" path="res://micro_games/F26/test_micro_game/test_micro_game_1.gd" id="1_x4cn4"]
 [ext_resource type="Texture2D" uid="uid://dfb31vmpabfm1" path="res://icon.svg" id="2_ym6bt"]
+[ext_resource type="Texture2D" uid="uid://byx33ectwk1dr" path="res://micro_games/F26/farms4life2016/zengarden.jpg" id="3_4w8s6"]
 
 [node name="TestMicroGame1" type="Node2D" unique_id=1018004362]
 script = ExtResource("1_x4cn4")
@@ -34,3 +35,16 @@ offset_top = 111.0
 offset_right = 209.0
 offset_bottom = 134.0
 text = "Press space to win!"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=442406283]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="MockupBackground" type="TextureRect" parent="ColorRect" unique_id=1760579203]
+self_modulate = Color(1, 1, 1, 0.49803922)
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("3_4w8s6")
+expand_mode = 1
+stretch_mode = 5
