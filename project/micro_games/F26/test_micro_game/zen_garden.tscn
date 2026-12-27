@@ -5,12 +5,12 @@
 
 [node name="ZenGarden" type="Node2D" unique_id=116471102]
 script = ExtResource("1_2432q")
-spacing = null
-offset = null
+debug_mode = null
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1173998473]
 offset_right = 1152.0
 offset_bottom = 648.0
+mouse_filter = 2
 
 [node name="MockupBackground" type="TextureRect" parent="ColorRect" unique_id=1627900902]
 self_modulate = Color(1, 1, 1, 0.49803922)

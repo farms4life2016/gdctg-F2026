@@ -12,6 +12,7 @@ const PLACEHOLDER_SIZE := Vector2(70, 70)
 
 var grid_pos := Vector2i.ZERO  # x = column, y = row
 var is_watered := false
+var is_dead := false
 
 var type := Type.EMPTY:
 	set(value):
@@ -27,12 +28,16 @@ var texture: Texture2D:
 
 func water() -> void:
 	is_watered = true
+	# waterphobes die if watered
+	if type == Type.WATERPHOBIC:
+		is_dead = true
 	queue_redraw()
 	watered.emit(self)
 
-
+# why do we even need this function?
 func reset() -> void:
 	is_watered = false
+	is_dead = false
 	queue_redraw()
 
 
@@ -55,3 +60,7 @@ func _draw() -> void:
 
 	if is_watered:
 		draw_rect(rect, Color(0.2, 0.5, 1.0, 0.35))
+		
+	if is_dead:
+		draw_line(rect.position, rect.end, Color.BLACK, 5.0)
+		draw_line(Vector2(rect.end.x, rect.position.y), Vector2(rect.position.x, rect.end.y), Color.BLACK, 5.0)
