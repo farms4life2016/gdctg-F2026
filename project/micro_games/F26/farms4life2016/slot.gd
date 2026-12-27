@@ -9,6 +9,9 @@ signal watered(slot: Slot)
 enum Type { EMPTY, WATERPHILIC, WATERPHOBIC }
 
 const PLACEHOLDER_SIZE := Vector2(70, 70)
+const PLANT_SIZE := Vector2(120, 120)
+const PLANT_SCALE := 0.8
+const PLANT_Y_OFFSET := 10  # positive moves the plant down
 
 var grid_pos := Vector2i.ZERO  # x = column, y = row
 var is_watered := false
@@ -19,12 +22,20 @@ var type := Type.EMPTY:
 		type = value
 		queue_redraw()
 
-# Your own art goes here later.
-var texture: Texture2D:
-	set(value):
-		texture = value
-		queue_redraw()
+var _base_texture: Texture2D
+var _watered_texture: Texture2D
 
+# Setting the stem loads both of its images.
+var stem := "":
+	set(value):
+		stem = value
+		if stem == "":
+			_base_texture = null
+			_watered_texture = null
+		else: # res://micro_games/F26/farms4life2016/images/snowpea.png
+			_base_texture = load("%s/%s_base.png" % [Constants.IMAGE_PATH, stem])
+			_watered_texture = load("%s/%s.png" % [Constants.IMAGE_PATH, stem])
+		queue_redraw()
 
 func water() -> void:
 	is_watered = true
@@ -47,18 +58,22 @@ func needs_water() -> bool:
 
 # Plain outlines until there is art.
 func _draw() -> void:
+	
 	var rect := Rect2(-PLACEHOLDER_SIZE / 2, PLACEHOLDER_SIZE)
-	if texture:
-		draw_texture(texture, -texture.get_size() / 2)
-	else:
-		var color := Color.BLACK
-		if type == Type.WATERPHILIC:
-			color = Color.GREEN
-		elif type == Type.WATERPHOBIC:
-			color = Color.RED
-		draw_rect(rect, color, false, 3.0)
+	var color := Color.BLACK
+	if type == Type.WATERPHILIC:
+		color = Color.GREEN
+	elif type == Type.WATERPHOBIC:
+		color = Color.RED
+	draw_rect(rect, color, false, 3.0)
 
-	if is_watered:
+	var texture := _watered_texture if is_watered else _base_texture
+	if texture:
+		var size := PLANT_SIZE * PLANT_SCALE
+		# Centred left to right, bottom edge on the slot's bottom edge.
+		var top_left := Vector2(-size.x / 2, rect.end.y - size.y + PLANT_Y_OFFSET)
+		draw_texture_rect(texture, Rect2(top_left, size), false)
+	elif is_watered:
 		draw_rect(rect, Color(0.2, 0.5, 1.0, 0.35))
 		
 	if is_dead:

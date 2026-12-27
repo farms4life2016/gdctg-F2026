@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byx33ectwk1dr"
-path="res://.godot/imported/zengarden.jpg-e1a6653087c6854f93a32355c61bf829.ctex"
+uid="uid://bfy37fg4q2bdt"
+path="res://.godot/imported/snowpea_base.png-67c3d32350447a4c0614ea4f95545bce.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://micro_games/F26/test_micro_game/zengarden.jpg"
-dest_files=["res://.godot/imported/zengarden.jpg-e1a6653087c6854f93a32355c61bf829.ctex"]
+source_file="res://micro_games/F26/farms4life2016/images/snowpea_base.png"
+dest_files=["res://.godot/imported/snowpea_base.png-67c3d32350447a4c0614ea4f95545bce.ctex"]
 
 [params]
 

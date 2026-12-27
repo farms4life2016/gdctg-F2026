@@ -11,7 +11,7 @@ extends Node2D
 		_layout_slots()
 
 # Nudges the whole grid away from the screen centre.
-@export var offset := Vector2(0, -20):
+@export var offset := Vector2(0, 80):
 	set(value):
 		offset = value
 		_layout_slots()
@@ -67,6 +67,9 @@ func generate_layout() -> void:
 	slots[0][0].type = Slot.Type.WATERPHILIC
 	slots[1][1].type = Slot.Type.WATERPHILIC
 	slots[2][5].type = Slot.Type.WATERPHOBIC
+	
+	slots[0][0].stem = "snowpea"
+	slots[1][1].stem = "snowpea"
 
 # Which cells would a click at this point water?
 func get_water_targets(point: Vector2) -> Array[Vector2i]:
