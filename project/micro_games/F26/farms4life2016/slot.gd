@@ -17,6 +17,11 @@ var grid_pos := Vector2i.ZERO  # x = column, y = row
 var is_watered := false
 var is_dead := false
 
+# for variety
+var x_offset := 0
+var y_offset := 0
+var flipped := false
+
 var type := Type.EMPTY:
 	set(value):
 		type = value
@@ -60,19 +65,24 @@ func needs_water() -> bool:
 func _draw() -> void:
 	
 	var rect := Rect2(-PLACEHOLDER_SIZE / 2, PLACEHOLDER_SIZE)
-	var color := Color.BLACK
-	if type == Type.WATERPHILIC:
-		color = Color.GREEN
-	elif type == Type.WATERPHOBIC:
-		color = Color.RED
-	draw_rect(rect, color, false, 3.0)
+	
+	if ZenGarden.debug_mode:
+		var color := Color.BLACK
+		if type == Type.WATERPHILIC:
+			color = Color.GREEN
+		elif type == Type.WATERPHOBIC:
+			color = Color.RED
+		draw_rect(rect, color, false, 3.0)
 
 	var texture := _watered_texture if is_watered else _base_texture
 	if texture:
 		var size := PLANT_SIZE * PLANT_SCALE
-		# Centred left to right, bottom edge on the slot's bottom edge.
 		var top_left := Vector2(-size.x / 2, rect.end.y - size.y + PLANT_Y_OFFSET)
+		var mirror := Vector2(-1 if flipped else 1, 1)
+		# Shift and mirror only what is drawn next.
+		draw_set_transform(Vector2(x_offset, y_offset), 0.0, mirror)
 		draw_texture_rect(texture, Rect2(top_left, size), false)
+		draw_set_transform(Vector2.ZERO)  # back to normal
 	elif is_watered:
 		draw_rect(rect, Color(0.2, 0.5, 1.0, 0.35))
 		

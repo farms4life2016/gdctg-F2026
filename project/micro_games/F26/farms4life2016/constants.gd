@@ -13,3 +13,5 @@ const RADIUS_2x2 := 30.0  # pixels
 const WIDTH_2x1 := 36.0
 
 const IMAGE_PATH := 'res://micro_games/F26/farms4life2016/images'
+
+const MAX_PERTURBATION := Vector2i(5, 5)

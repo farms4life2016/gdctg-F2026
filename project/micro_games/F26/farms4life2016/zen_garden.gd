@@ -1,26 +1,54 @@
 @tool
 class_name ZenGarden
 extends Node2D
+# assume that this is a singleton class, so all non-static vars
+# are actually static vars cuz there is only one!
 
 @onready var slots_node: Node2D = $Slots
 
 # Distance from one slot's centre to the next, in pixels.
-@export var spacing := Vector2(100, 100):
-	set(value):
-		spacing = value
-		_layout_slots()
+static var spacing := Vector2(100, 100)
 
 # Nudges the whole grid away from the screen centre.
-@export var offset := Vector2(0, 80):
-	set(value):
-		offset = value
-		_layout_slots()
+static var offset := Vector2(0, 80)
 
-var slots: Array[Array] = []  # slots[row][col]
+static var slots: Array[Array] = []  # slots[row][col]
 
 # for visualizing watering can range and other debug stuff
-@export var debug_mode := true
+static var debug_mode := false:
+	set(value):
+		debug_mode = value
+		for row in slots:
+			for slot: Slot in row:
+				slot.queue_redraw()
+
 var _overlay: Node2D
+
+# controlled prng
+static var rng_seed := 2016
+
+# determines the distribution of plants
+const stem_multiset := {
+	"snowpea": 6,
+	"econeflower": 6,
+}
+
+static func multiset_to_array(multiset: Dictionary) -> Array:
+	var output = []
+	
+	for key in multiset:
+		for i in range(multiset[key]):
+			output.append(key)
+	return output
+
+# apparently this is known as Fisher–Yates shuffle, which gives all permuations equal chance
+# https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle
+func shuffle_array(array: Array, prng: RandomNumberGenerator) -> void:
+	for i in range(array.size() - 1, 0, -1):
+		var j := prng.randi_range(0, i)
+		var temp = array[i]
+		array[i] = array[j]
+		array[j] = temp
 
 func _ready() -> void:
 	_build_slots()
@@ -61,17 +89,31 @@ func _layout_slots() -> void:
 		for col in Constants.COLS:
 			slots[row][col].position = first + spacing * Vector2(col, row)
 
-
-# Hardcoded test pattern for now.
+# generates layout of plants
 func generate_layout() -> void:
-	slots[0][0].type = Slot.Type.WATERPHILIC
-	slots[1][1].type = Slot.Type.WATERPHILIC
-	slots[2][5].type = Slot.Type.WATERPHOBIC
 	
-	slots[0][0].stem = "snowpea"
-	slots[1][1].stem = "snowpea"
+	var rng := RandomNumberGenerator.new()
+	rng.seed = rng_seed
+	
+	# plant distribution according to the multiset
+	var stems := multiset_to_array(stem_multiset)
+	shuffle_array(stems, rng)
+	var k := 0
+	
+	# place all the plants first
+	for i in range(0, Constants.ROWS):
+		for j in range (0, Constants.COLS):
+			# create plants and assign textures
+			slots[i][j].type = Slot.Type.WATERPHILIC
+			slots[i][j].stem = stems[k]
+			k = (k + 1) % stems.size()
+			
+			# small pertubation for variety. randint includes both ends of the range
+			slots[i][j].x_offset = rng.randi_range(- Constants.MAX_PERTURBATION.x, Constants.MAX_PERTURBATION.x)
+			slots[i][j].y_offset = rng.randi_range(- Constants.MAX_PERTURBATION.y, Constants.MAX_PERTURBATION.y)
+			
 
-# Which cells would a click at this point water?
+# Determines the cells that a click at this point would water
 func get_water_targets(point: Vector2) -> Array[Vector2i]:
 	var g := (point - _first_slot_position()) / spacing  # slot units
 	var low := Vector2i(g.floor())      # slot up and left of the click
@@ -99,9 +141,25 @@ func get_water_targets(point: Vector2) -> Array[Vector2i]:
 	
 	
 func _unhandled_input(event: InputEvent) -> void:
+	
+	# click to water
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		for cell in get_water_targets(get_local_mouse_position()):
 			slots[cell.y][cell.x].water()
+			
+	# keyboard inputs (can turn off during release!)
+	if event is InputEventKey and event.pressed and not event.echo:
+		
+		# press F12 to take a screenshot
+		if event.keycode == KEY_F12:
+			await RenderingServer.frame_post_draw
+			var img = get_viewport().get_texture().get_image()
+			img.save_png("user://screenshot_%d.png" % Time.get_unix_time_from_system())
+			print("Screenshot saved: ", img.get_size())
+		
+		# press F3 to toggle debug mode
+		elif event.keycode == KEY_F3:
+			debug_mode = not debug_mode
 
 
 func _process(_delta: float) -> void:

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b056ugdoq2ea7" path="res://micro_games/F26/farms4life2016/zen_garden.gd" id="1_wgd32"]
 [ext_resource type="Texture2D" uid="uid://1a5w2t6j2vtf" path="res://micro_games/F26/farms4life2016/images/garden_kirta.png" id="2_wgd32"]
-[ext_resource type="Script" uid="uid://djfmqsvnsnhuw" path="res://micro_games/F26/farms4life2016/screenshot.gd" id="3_upx4y"]
 
 [node name="ZenGarden" type="Node2D" unique_id=116471102]
 script = ExtResource("1_wgd32")
@@ -21,6 +20,3 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Slots" type="Node2D" parent="." unique_id=1207221579]
-
-[node name="f12-screenshot" type="Node" parent="." unique_id=423190711]
-script = ExtResource("3_upx4y")
