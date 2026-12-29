@@ -29,8 +29,9 @@ static var rng_seed := 2016
 
 # determines the distribution of plants
 const stem_multiset := {
-	"snowpea": 6,
-	"econeflower": 6,
+	"snowpea": 2,
+	"econeflower": 4,
+	"sweed": 5
 }
 
 static func multiset_to_array(multiset: Dictionary) -> Array:
