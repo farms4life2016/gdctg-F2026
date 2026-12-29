@@ -6,7 +6,7 @@ extends Node2D
 signal watered(slot: Slot)
 
 # a slot is empty (no plant), or it's a plant that likes or dislikes getting wet
-enum Type { EMPTY, WATERPHILIC, WATERPHOBIC }
+enum Type { EMPTY, WATERPHILIC }
 
 const PLACEHOLDER_SIZE := Vector2(70, 70)
 const PLANT_SIZE := Vector2(120, 120)
@@ -15,7 +15,6 @@ const PLANT_Y_OFFSET := 10  # positive moves the plant down
 
 var grid_pos := Vector2i.ZERO  # x = column, y = row
 var is_watered := false
-var is_dead := false
 
 # for variety
 var x_offset := 0
@@ -42,23 +41,21 @@ var stem := "":
 			_watered_texture = load("%s/%s.png" % [Constants.IMAGE_PATH, stem])
 		queue_redraw()
 
+
 func water() -> void:
 	is_watered = true
-	# waterphobes die if watered
-	if type == Type.WATERPHOBIC:
-		is_dead = true
 	queue_redraw()
 	watered.emit(self)
 
-# why do we even need this function?
-func reset() -> void:
-	is_watered = false
-	is_dead = false
-	queue_redraw()
-
-
 func needs_water() -> bool:
 	return type == Type.WATERPHILIC and not is_watered
+
+# return the hitbox of the plant's base (typically 4 leaves)
+func get_base_hitbox() -> Rect2:
+	var size := Vector2(PLACEHOLDER_SIZE.x, PLACEHOLDER_SIZE.y * Constants.BASE_PERCENTAGE)
+	var bottom := PLACEHOLDER_SIZE.y / 2 + PLANT_Y_OFFSET
+	var corner := Vector2(-size.x / 2 + x_offset, bottom - size.y + y_offset)
+	return Rect2(position + corner, size)
 
 
 # Plain outlines until there is art.
@@ -70,8 +67,6 @@ func _draw() -> void:
 		var color := Color.BLACK
 		if type == Type.WATERPHILIC:
 			color = Color.GREEN
-		elif type == Type.WATERPHOBIC:
-			color = Color.RED
 		draw_rect(rect, color, false, 3.0)
 
 	var texture := _watered_texture if is_watered else _base_texture
@@ -85,7 +80,3 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO)  # back to normal
 	elif is_watered:
 		draw_rect(rect, Color(0.2, 0.5, 1.0, 0.35))
-		
-	if is_dead:
-		draw_line(rect.position, rect.end, Color.BLACK, 5.0)
-		draw_line(Vector2(rect.end.x, rect.position.y), Vector2(rect.position.x, rect.end.y), Color.BLACK, 5.0)
