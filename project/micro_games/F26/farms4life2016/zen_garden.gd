@@ -38,7 +38,7 @@ static func multiset_to_array(multiset: Dictionary) -> Array:
 	
 	for key in multiset:
 		for i in range(multiset[key]):
-			output.append(key)
+			output.append({"key": key, "flipped": (i % 2 == 0)})
 	return output
 
 # apparently this is known as Fisher–Yates shuffle, which gives all permuations equal chance
@@ -105,12 +105,13 @@ func generate_layout() -> void:
 		for j in range (0, Constants.COLS):
 			# create plants and assign textures
 			slots[i][j].type = Slot.Type.WATERPHILIC
-			slots[i][j].stem = stems[k]
+			slots[i][j].stem = stems[k]["key"]
 			k = (k + 1) % stems.size()
 			
 			# small pertubation for variety. randint includes both ends of the range
 			slots[i][j].x_offset = rng.randi_range(- Constants.MAX_PERTURBATION.x, Constants.MAX_PERTURBATION.x)
 			slots[i][j].y_offset = rng.randi_range(- Constants.MAX_PERTURBATION.y, Constants.MAX_PERTURBATION.y)
+			slots[i][j].flipped = stems[k]["flipped"]
 			
 
 # Determines the cells that a click at this point would water
