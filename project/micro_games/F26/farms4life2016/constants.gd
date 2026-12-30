@@ -33,3 +33,6 @@ const SPLASH_INTERVAL := 0.8   # seconds between swaps
 const SPLASH_MIN_BLEND := 0.3  # 0 = only splash1
 const SPLASH_MAX_BLEND := 0.7  # 1 = only splash2
 const SPLASH_SPRITE_OFFSET := Vector2(-84, 34)  # splash art centre, from the mouse
+
+const WATER_FADE = 0.05
+const WATER_DB_MAX = 5.0

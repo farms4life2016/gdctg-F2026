@@ -14,6 +14,10 @@ static var slots: Array[Array] = []  # slots[row][col]
 var _splash: Sprite2D
 var _splash_time := 0.0
 
+@onready var water_sound: AudioStreamPlayer = $WateringStuff/WaterSound
+@onready var pop_sound: AudioStreamPlayer = $Slots/PopSound
+var _water_volume := 0.0  # 0 = silent, 1 = full
+
 var _previous_mouse_mode: Input.MouseMode
 
 # for visualizing watering can range and other debug stuff
@@ -58,10 +62,8 @@ func _ready() -> void:
 	_build_slots()
 	generate_layout()
 	
-	# _f3overlay = Node2D.new()
 	_f3overlay.z_index = 20  # draw on top of the slots
 	_f3overlay.draw.connect(_draw_debug)
-	# add_child(_f3overlay)
 	
 	# this might be overkill. just unhide the mouse at the end of the game!
 	if not Engine.is_editor_hint():
@@ -81,6 +83,9 @@ func _first_slot_position() -> Vector2:
 
 # Creates the 32 slots, once.
 func _build_slots() -> void:
+	# this is only necessary because our variable is static! grrr....
+	slots.clear()
+	
 	for row in Constants.ROWS:
 		var row_slots: Array[Slot] = []
 		for col in Constants.COLS:
@@ -191,6 +196,7 @@ func _process(delta: float) -> void:
 	# that depends on other constants. since this restriction comes from art.
 	watering_can.rotation_degrees = Constants.WCAN_TILT_DEGREES if pouring else 0.0
 	_update_splashes(pouring, delta)
+	_update_water_sound(pouring, delta)
 	
 	if pouring:
 		for row in slots:
@@ -200,6 +206,20 @@ func _process(delta: float) -> void:
 				var base := slot.get_base_hitbox()
 				if base.intersection(splash).get_area() >= base.get_area() * Constants.MIN_COVERAGE:
 					slot.water()
+					pop_sound.play()
+
+
+func _update_water_sound(pouring: bool, delta: float) -> void:
+	var target := Constants.WATER_DB_MAX if pouring else 0.0
+	var fade_time := Constants.WATER_FADE
+	_water_volume = move_toward(_water_volume, target, delta / fade_time)
+	water_sound.volume_db = linear_to_db(_water_volume)
+
+	if _water_volume > 0.0 and not water_sound.playing:
+		water_sound.play()
+	elif _water_volume == 0.0:
+		water_sound.stop()
+		
 
 # check if all plants that need water have water.
 func check_win_condition() -> bool:

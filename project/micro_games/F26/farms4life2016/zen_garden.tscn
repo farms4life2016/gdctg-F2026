@@ -2,7 +2,14 @@
 
 [ext_resource type="Script" uid="uid://b056ugdoq2ea7" path="res://micro_games/F26/farms4life2016/zen_garden.gd" id="1_wgd32"]
 [ext_resource type="Texture2D" uid="uid://1a5w2t6j2vtf" path="res://micro_games/F26/farms4life2016/images/garden_kirta.png" id="2_wgd32"]
+[ext_resource type="AudioStream" uid="uid://ccgtd4v1waeb0" path="res://micro_games/F26/farms4life2016/audio/cartoon_pop.ogg" id="3_upx4y"]
 [ext_resource type="Texture2D" uid="uid://sdsl14cf2l4s" path="res://micro_games/F26/farms4life2016/images/wateringcan.png" id="3_wgd32"]
+[ext_resource type="AudioStream" uid="uid://cfchrk1icx62a" path="res://micro_games/F26/farms4life2016/audio/watering_sfx_edited.ogg" id="4_5vsrq"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_upx4y"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("3_upx4y")
 
 [node name="ZenGarden" type="Node2D" unique_id=116471102]
 script = ExtResource("1_wgd32")
@@ -22,16 +29,20 @@ stretch_mode = 5
 
 [node name="Slots" type="Node2D" parent="." unique_id=1207221579]
 
-[node name="PopSound" type="AudioStreamPlayer2D" parent="Slots" unique_id=1014299145]
+[node name="PopSound" type="AudioStreamPlayer" parent="Slots" unique_id=257589942]
+stream = SubResource("AudioStreamRandomizer_upx4y")
+volume_db = -2.0
 max_polyphony = 4
 
 [node name="WateringStuff" type="Node2D" parent="." unique_id=240282184]
 
 [node name="WateringCan" type="Sprite2D" parent="WateringStuff" unique_id=749310145]
-position = Vector2(-193, -99)
+position = Vector2(-120, 0)
 texture = ExtResource("3_wgd32")
 
-[node name="WaterSound" type="AudioStreamPlayer2D" parent="WateringStuff" unique_id=1005844717]
+[node name="WaterSound" type="AudioStreamPlayer" parent="WateringStuff" unique_id=1472514334]
+stream = ExtResource("4_5vsrq")
+parameters/looping = true
 
 [node name="F3Overlay" type="Node2D" parent="." unique_id=578676595]
 z_index = 20
