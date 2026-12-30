@@ -8,6 +8,14 @@ extends Node2D
 
 static var slots: Array[Array] = []  # slots[row][col]
 
+@onready var watering_stuff: Node2D = $WateringStuff
+@onready var watering_can: Sprite2D = $WateringStuff/WateringCan
+
+var _splash: Sprite2D
+var _splash_time := 0.0
+
+var _previous_mouse_mode: Input.MouseMode
+
 # for visualizing watering can range and other debug stuff
 static var debug_mode := false:
 	set(value):
@@ -16,7 +24,7 @@ static var debug_mode := false:
 			for slot: Slot in row:
 				slot.queue_redraw()
 
-var _overlay: Node2D
+@onready var _f3overlay: Node2D = $F3Overlay
 
 # controlled prng
 static var rng_seed := 2016
@@ -46,13 +54,25 @@ func shuffle_array(array: Array, prng: RandomNumberGenerator) -> void:
 		array[j] = temp
 
 func _ready() -> void:
+	_build_splashes()
 	_build_slots()
 	generate_layout()
 	
-	_overlay = Node2D.new()
-	_overlay.z_index = 1  # draw on top of the slots
-	_overlay.draw.connect(_draw_debug)
-	add_child(_overlay)
+	# _f3overlay = Node2D.new()
+	_f3overlay.z_index = 20  # draw on top of the slots
+	_f3overlay.draw.connect(_draw_debug)
+	# add_child(_f3overlay)
+	
+	# this might be overkill. just unhide the mouse at the end of the game!
+	if not Engine.is_editor_hint():
+		_previous_mouse_mode = Input.mouse_mode
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
+# this assumes that GDC:TG destroys the microgame on-exit.
+# alternatively, give the cursor back on-win if this doesn't work!
+func _exit_tree() -> void:
+	if not Engine.is_editor_hint():
+		Input.mouse_mode = _previous_mouse_mode
 
 # returns (x,y) of top leftmost slot?
 func _first_slot_position() -> Vector2:
@@ -126,6 +146,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_F3:
 			debug_mode = not debug_mode
 
+func _build_splashes() -> void:
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("splash.gdshader")
+	mat.set_shader_parameter("other_texture", load("%s/splash_small.png" % Constants.IMAGE_PATH))
+
+	_splash = Sprite2D.new()
+	_splash.texture = load("%s/splash_large.png" % Constants.IMAGE_PATH)
+	_splash.material = mat
+	# _splash.z_index = 9
+	_splash.visible = false
+	watering_stuff.add_child(_splash)
+
+
+func _update_splashes(pouring: bool, delta: float) -> void:
+	_splash_time = _splash_time + delta if pouring else 0.0
+	_splash.visible = pouring
+	_splash.position = watering_can.position + Constants.SPLASH_SPRITE_OFFSET
+
+	var wave := pingpong(_splash_time / Constants.SPLASH_INTERVAL, 1.0)  # 0 -> 1 -> 0
+	var blend := lerpf(Constants.SPLASH_MIN_BLEND, Constants.SPLASH_MAX_BLEND, wave)
+	_splash.material.set_shader_parameter("blend", blend)
+
 
 # determines where the watering can would splash if you left-clicked rn
 func get_splash_area() -> Rect2:
@@ -134,28 +176,51 @@ func get_splash_area() -> Rect2:
 
 
 # apparently mouse-button holding goes in _process and not unhandled input
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
-	_overlay.queue_redraw()
-	if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		return
-
+	_f3overlay.queue_redraw()
+	
+	watering_can.position = get_local_mouse_position()
 	var splash := get_splash_area()
-	for row in slots:
-		for slot: Slot in row:
-			if not slot.needs_water():
-				continue  # empty or already watered
-			var base := slot.get_base_hitbox()
-			if base.intersection(splash).get_area() >= base.get_area() * Constants.MIN_COVERAGE:
-				slot.water()
+	var grid_top := _first_slot_position().y - Constants.SLOT_SPACING.y / 4
+	var pouring := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	if (splash.end.y) <= grid_top:
+		pouring = false
+	# NOTE: we should really just hardcode a single constant here, not something
+	# that depends on other constants. since this restriction comes from art.
+	watering_can.rotation_degrees = Constants.WCAN_TILT_DEGREES if pouring else 0.0
+	_update_splashes(pouring, delta)
+	
+	if pouring:
+		for row in slots:
+			for slot: Slot in row:
+				if not slot.needs_water():
+					continue  # empty or already watered
+				var base := slot.get_base_hitbox()
+				if base.intersection(splash).get_area() >= base.get_area() * Constants.MIN_COVERAGE:
+					slot.water()
 
+# check if all plants that need water have water.
+func check_win_condition() -> bool:
+	var win := true;
+	for i in range(0, Constants.ROWS):
+		if (win):
+			for j in range (0, Constants.COLS):
+				# create plants and assign textures
+				if slots[i][j].needs_water():
+					win = false
+					break
+			
+	return win
 
 func _draw_debug() -> void:
 	if debug_mode:
 		for row in slots:
 			for slot: Slot in row:
 				if slot.type != Slot.Type.EMPTY:
-					_overlay.draw_rect(slot.get_base_hitbox(), Color.YELLOW, false, 2.0)
-	# Always shown, as a stand-in for the watering can.
-	_overlay.draw_rect(get_splash_area(), Color(0.2, 0.5, 1.0, 0.5))
+					_f3overlay.draw_rect(slot.get_base_hitbox(), Color.YELLOW, false, 2.0)
+		# end for loops
+		
+		# watering can's logical range
+		_f3overlay.draw_rect(get_splash_area(), Color(0.2, 0.5, 1.0, 0.5))

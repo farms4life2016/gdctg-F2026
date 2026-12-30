@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b056ugdoq2ea7" path="res://micro_games/F26/farms4life2016/zen_garden.gd" id="1_wgd32"]
 [ext_resource type="Texture2D" uid="uid://1a5w2t6j2vtf" path="res://micro_games/F26/farms4life2016/images/garden_kirta.png" id="2_wgd32"]
+[ext_resource type="Texture2D" uid="uid://sdsl14cf2l4s" path="res://micro_games/F26/farms4life2016/images/wateringcan.png" id="3_wgd32"]
 
 [node name="ZenGarden" type="Node2D" unique_id=116471102]
 script = ExtResource("1_wgd32")
@@ -11,7 +12,7 @@ offset_right = 1152.0
 offset_bottom = 648.0
 mouse_filter = 2
 
-[node name="MockupBackground" type="TextureRect" parent="ColorRect" unique_id=1627900902]
+[node name="Background" type="TextureRect" parent="ColorRect" unique_id=1627900902]
 layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 648.0
@@ -20,3 +21,17 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Slots" type="Node2D" parent="." unique_id=1207221579]
+
+[node name="PopSound" type="AudioStreamPlayer2D" parent="Slots" unique_id=1014299145]
+max_polyphony = 4
+
+[node name="WateringStuff" type="Node2D" parent="." unique_id=240282184]
+
+[node name="WateringCan" type="Sprite2D" parent="WateringStuff" unique_id=749310145]
+position = Vector2(-193, -99)
+texture = ExtResource("3_wgd32")
+
+[node name="WaterSound" type="AudioStreamPlayer2D" parent="WateringStuff" unique_id=1005844717]
+
+[node name="F3Overlay" type="Node2D" parent="." unique_id=578676595]
+z_index = 20

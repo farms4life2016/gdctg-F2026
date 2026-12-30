@@ -58,7 +58,6 @@ func get_base_hitbox() -> Rect2:
 	return Rect2(position + corner, size)
 
 
-# Plain outlines until there is art.
 func _draw() -> void:
 	
 	var rect := Rect2(-PLACEHOLDER_SIZE / 2, PLACEHOLDER_SIZE)
@@ -78,5 +77,8 @@ func _draw() -> void:
 		draw_set_transform(Vector2(x_offset, y_offset), 0.0, mirror)
 		draw_texture_rect(texture, Rect2(top_left, size), false)
 		draw_set_transform(Vector2.ZERO)  # back to normal
-	elif is_watered:
-		draw_rect(rect, Color(0.2, 0.5, 1.0, 0.35))
+		
+	# if no texture, only draw on debug mode
+	elif ZenGarden.debug_mode:
+		if is_watered:
+			draw_rect(rect, Color(0.2, 0.5, 1.0, 0.35))
