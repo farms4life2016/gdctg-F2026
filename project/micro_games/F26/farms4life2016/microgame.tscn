@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dci6gufx6jch6"]
+
+[ext_resource type="Script" uid="uid://cnma64f7j0nmj" path="res://micro_games/F26/farms4life2016/microgame.gd" id="1_brs3c"]
+[ext_resource type="PackedScene" uid="uid://bv5pq8fmyas5x" path="res://micro_games/F26/farms4life2016/zen_garden.tscn" id="2_f1s6f"]
+
+[node name="Microgame" type="Node2D" unique_id=1171080068]
+script = ExtResource("1_brs3c")
+
+[node name="ZenGarden" parent="." unique_id=116471102 instance=ExtResource("2_f1s6f")]

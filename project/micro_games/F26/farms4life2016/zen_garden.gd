@@ -16,7 +16,8 @@ var _splash_time := 0.0
 
 @onready var water_sound: AudioStreamPlayer = $WateringStuff/WaterSound
 @onready var pop_sound: AudioStreamPlayer = $Slots/PopSound
-var _water_volume := 0.0  # 0 = silent, 1 = full
+var _water_volume := 0.0  # this must be init to zero or else u will hear
+# water sounds (that fade to 0) when the game starts
 
 var _previous_mouse_mode: Input.MouseMode
 
@@ -128,8 +129,8 @@ func generate_layout() -> void:
 			slots[i][j].stem = stems[k]["key"]
 			
 			# small pertubation for variety. randint includes both ends of the range
-			# slots[i][j].x_offset = rng.randi_range(- Constants.MAX_PERTURBATION.x, Constants.MAX_PERTURBATION.x)
-			# slots[i][j].y_offset = rng.randi_range(- Constants.MAX_PERTURBATION.y, Constants.MAX_PERTURBATION.y)
+			slots[i][j].x_offset = rng.randi_range(- Constants.MAX_PERTURBATION.x, Constants.MAX_PERTURBATION.x)
+			slots[i][j].y_offset = rng.randi_range(- Constants.MAX_PERTURBATION.y, Constants.MAX_PERTURBATION.y)
 			slots[i][j].flipped = stems[k]["flipped"]
 			
 			k = (k + 1) % stems.size()
