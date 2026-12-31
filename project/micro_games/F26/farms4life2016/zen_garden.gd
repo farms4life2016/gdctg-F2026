@@ -36,7 +36,7 @@ static var rng_seed := 2016
 
 # determines the distribution of plants
 const stem_multiset := {
-	"snowpea": 2,
+	"snowpea2": 2,
 	"econeflower": 4,
 	"sweed": 5
 }

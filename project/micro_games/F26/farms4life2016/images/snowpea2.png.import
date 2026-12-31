@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfy37fg4q2bdt"
-path="res://.godot/imported/snowpea_base.png-67c3d32350447a4c0614ea4f95545bce.ctex"
+uid="uid://c56vwwnwwqahu"
+path="res://.godot/imported/snowpea2.png-63e50f65dc0be963095c4ac54ef859d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://micro_games/F26/farms4life2016/images/snowpea_base.png"
-dest_files=["res://.godot/imported/snowpea_base.png-67c3d32350447a4c0614ea4f95545bce.ctex"]
+source_file="res://micro_games/F26/farms4life2016/images/snowpea2.png"
+dest_files=["res://.godot/imported/snowpea2.png-63e50f65dc0be963095c4ac54ef859d4.ctex"]
 
 [params]
 
