@@ -7,8 +7,8 @@
 script = ExtResource("1_8or26")
 title = "Butterfly Gardening"
 authors = "farms4life2016"
-description = "Participate in some gardening work to maintain your Monarch Waystation! This educational microgame showcases some easy-to-grow plants that benefit Monarch butterflies in Ontario. (Plant species depicted: swamp milkweed, eastern purple coneflower, lanceleaf coreopsis, New England aster. Fictional plants not included.)"
-instruction = "Hold left-click to water!"
+description = "Participate in some gardening work to maintain your Monarch Waystation! This educational microgame showcases some easy-to-grow plants that benefit Monarch butterflies in Ontario. (Non-fictional plants depicted: swamp milkweed, eastern purple coneflower, lanceleaf coreopsis, New England aster.)"
+instruction = "Water all garden plants!"
 game_scene = ExtResource("1_v3e1l")
 control_format = 0
 metadata/_custom_type_script = "uid://dciiueikp53p7"

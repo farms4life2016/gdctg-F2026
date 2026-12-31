@@ -1,12 +1,13 @@
 @tool
 class_name ZenGarden
 extends Node2D
-# assume that this is a singleton class, so all non-static vars
-# are actually static vars cuz there is only one!
+
+# emitted when the game is over
+signal completed(zgarden : ZenGarden)
 
 @onready var slots_node: Node2D = $Slots
 
-static var slots: Array[Array] = []  # slots[row][col]
+var slots: Array[Array] = []  # slots[row][col]
 
 @onready var watering_stuff: Node2D = $WateringStuff
 @onready var watering_can: Sprite2D = $WateringStuff/WateringCan
@@ -22,9 +23,10 @@ var _water_volume := 0.0  # this must be init to zero or else u will hear
 var _previous_mouse_mode: Input.MouseMode
 
 # for visualizing watering can range and other debug stuff
-static var debug_mode := false:
+var debug_mode := StaticVars.debug_mode:
 	set(value):
 		debug_mode = value
+		StaticVars.debug_mode = value
 		for row in slots:
 			for slot: Slot in row:
 				slot.queue_redraw()
@@ -38,7 +40,7 @@ static var rng_seed := 2016
 const stem_multiset := {
 	"snowpea2": 2,
 	"econeflower": 4,
-	"sweed": 5
+	"sweed": 10
 }
 
 static func multiset_to_array(multiset: Dictionary) -> Array:
@@ -84,13 +86,12 @@ func _first_slot_position() -> Vector2:
 
 # Creates the 32 slots, once.
 func _build_slots() -> void:
-	# this is only necessary because our variable is static! grrr....
-	slots.clear()
 	
 	for row in Constants.ROWS:
 		var row_slots: Array[Slot] = []
 		for col in Constants.COLS:
 			var slot := Slot.new()
+			slot.watered.connect(_on_slot_watered)
 			slot.grid_pos = Vector2i(col, row)
 			slots_node.add_child(slot)
 			row_slots.append(slot)
@@ -221,10 +222,15 @@ func _update_water_sound(pouring: bool, delta: float) -> void:
 	elif _water_volume == 0.0:
 		water_sound.stop()
 		
+		
+func _on_slot_watered(_slot: Slot) -> void:
+	check_win_condition()
 
 # check if all plants that need water have water.
-func check_win_condition() -> bool:
-	var win := true;
+# IMPORTANT ASSUMPTION: there is at least one plant
+func check_win_condition(do_signal: bool = true) -> bool:
+	# we could probably make this more efficient using a counter-based approach
+	var win := true
 	for i in range(0, Constants.ROWS):
 		if (win):
 			for j in range (0, Constants.COLS):
@@ -232,7 +238,11 @@ func check_win_condition() -> bool:
 				if slots[i][j].needs_water():
 					win = false
 					break
-			
+	
+	# optional: emit completion signal upon winning
+	if (do_signal and win):
+		completed.emit(self)
+	
 	return win
 
 func _draw_debug() -> void:

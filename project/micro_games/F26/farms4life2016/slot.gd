@@ -2,7 +2,7 @@
 class_name Slot
 extends Node2D
 
-# idk what signals are, to be investigated later
+# event that is emitted whenever a plant is watered
 signal watered(slot: Slot)
 
 # a slot is empty (no plant), or it's a plant that likes or dislikes getting wet
@@ -43,9 +43,12 @@ var stem := "":
 
 
 func water() -> void:
+	var was_thirsty := needs_water()
 	is_watered = true
 	queue_redraw()
-	watered.emit(self)
+	# emit signal if plant was watered
+	if was_thirsty:
+		watered.emit(self)
 
 func needs_water() -> bool:
 	return type == Type.WATERPHILIC and not is_watered
@@ -62,7 +65,7 @@ func _draw() -> void:
 	
 	var rect := Rect2(-PLACEHOLDER_SIZE / 2, PLACEHOLDER_SIZE)
 	
-	if ZenGarden.debug_mode:
+	if StaticVars.debug_mode:
 		var color := Color.BLACK
 		if type == Type.WATERPHILIC:
 			color = Color.GREEN
@@ -79,6 +82,6 @@ func _draw() -> void:
 		draw_set_transform(Vector2.ZERO)  # back to normal
 		
 	# if no texture, only draw on debug mode
-	elif ZenGarden.debug_mode:
+	elif StaticVars.debug_mode:
 		if is_watered:
 			draw_rect(rect, Color(0.2, 0.5, 1.0, 0.35))
