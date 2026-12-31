@@ -5,11 +5,17 @@
 [ext_resource type="AudioStream" uid="uid://ccgtd4v1waeb0" path="res://micro_games/F26/farms4life2016/audio/cartoon_pop.ogg" id="3_upx4y"]
 [ext_resource type="Texture2D" uid="uid://sdsl14cf2l4s" path="res://micro_games/F26/farms4life2016/images/wateringcan.png" id="3_wgd32"]
 [ext_resource type="AudioStream" uid="uid://cfchrk1icx62a" path="res://micro_games/F26/farms4life2016/audio/watering_sfx_edited.ogg" id="4_5vsrq"]
+[ext_resource type="FontFile" uid="uid://k63t7wblivm1" path="res://shared/fonts/BoldsPixels.ttf" id="6_nw3gc"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_upx4y"]
 random_pitch = 1.122462
 streams_count = 1
 stream_0/stream = ExtResource("3_upx4y")
+
+[sub_resource type="LabelSettings" id="LabelSettings_tgu70"]
+font = ExtResource("6_nw3gc")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
 
 [node name="ZenGarden" type="Node2D" unique_id=116471102]
 script = ExtResource("1_wgd32")
@@ -46,3 +52,16 @@ parameters/looping = true
 
 [node name="F3Overlay" type="Node2D" parent="." unique_id=578676595]
 z_index = 20
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1671145959]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1481512973]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 10.0
+offset_bottom = 32.0
+grow_horizontal = 2
+text = "Hold left-click and \"drag\" to water!"
+label_settings = SubResource("LabelSettings_tgu70")
+horizontal_alignment = 1
+vertical_alignment = 1
