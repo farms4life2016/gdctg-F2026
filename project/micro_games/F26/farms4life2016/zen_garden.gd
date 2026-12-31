@@ -33,37 +33,13 @@ var debug_mode := StaticVars.debug_mode:
 
 @onready var _f3overlay: Node2D = $F3Overlay
 
-# controlled prng
-static var rng_seed := 2016
+var difficulty := 0
 
-# determines the distribution of plants
-const stem_multiset := {
-	"snowpea2": 2,
-	"econeflower": 4,
-	"sweed": 10
-}
-
-static func multiset_to_array(multiset: Dictionary) -> Array:
-	var output = []
-	
-	for key in multiset:
-		for i in range(multiset[key]):
-			output.append({"key": key, "flipped": (i % 2 == 0)})
-	return output
-
-# apparently this is known as Fisher–Yates shuffle, which gives all permuations equal chance
-# https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle
-func shuffle_array(array: Array, prng: RandomNumberGenerator) -> void:
-	for i in range(array.size() - 1, 0, -1):
-		var j := prng.randi_range(0, i)
-		var temp = array[i]
-		array[i] = array[j]
-		array[j] = temp
 
 func _ready() -> void:
 	_build_splashes()
 	_build_slots()
-	generate_layout()
+	LayoutGenerator.generate_layout(slots, difficulty)
 	
 	_f3overlay.z_index = 20  # draw on top of the slots
 	_f3overlay.draw.connect(_draw_debug)
@@ -73,16 +49,19 @@ func _ready() -> void:
 		_previous_mouse_mode = Input.mouse_mode
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
+
 # this assumes that GDC:TG destroys the microgame on-exit.
 # alternatively, give the cursor back on-win if this doesn't work!
 func _exit_tree() -> void:
 	if not Engine.is_editor_hint():
 		Input.mouse_mode = _previous_mouse_mode
 
+
 # returns (x,y) of top leftmost slot?
 func _first_slot_position() -> Vector2:
 	var grid_size := Constants.SLOT_SPACING * Vector2(Constants.COLS - 1, Constants.ROWS - 1)
 	return Constants.SCREEN_SIZE / 2 - grid_size / 2 + Constants.GRID_OFFSET
+
 
 # Creates the 32 slots, once.
 func _build_slots() -> void:
@@ -111,31 +90,6 @@ func _layout_slots() -> void:
 		for col in Constants.COLS:
 			slots[row][col].position = first + Constants.SLOT_SPACING * Vector2(col, row)
 
-# generates layout of plants
-func generate_layout() -> void:
-	
-	var rng := RandomNumberGenerator.new()
-	rng.seed = rng_seed
-	
-	# plant distribution according to the multiset
-	var stems := multiset_to_array(stem_multiset)
-	shuffle_array(stems, rng)
-	var k := 0
-	
-	# place all the plants first
-	for i in range(0, Constants.ROWS):
-		for j in range (0, Constants.COLS):
-			# create plants and assign textures
-			slots[i][j].type = Slot.Type.WATERPHILIC
-			slots[i][j].stem = stems[k]["key"]
-			
-			# small pertubation for variety. randint includes both ends of the range
-			slots[i][j].x_offset = rng.randi_range(- Constants.MAX_PERTURBATION.x, Constants.MAX_PERTURBATION.x)
-			slots[i][j].y_offset = rng.randi_range(- Constants.MAX_PERTURBATION.y, Constants.MAX_PERTURBATION.y)
-			slots[i][j].flipped = stems[k]["flipped"]
-			
-			k = (k + 1) % stems.size()
-	
 	
 func _unhandled_input(event: InputEvent) -> void:
 	

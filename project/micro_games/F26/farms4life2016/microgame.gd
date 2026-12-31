@@ -8,9 +8,9 @@ func _ready() -> void:
 	zgarden.completed.connect(_on_garden_completed)
 	post_game_time = 2
 	
-	# this counter starts at zero the first time u play and and increments
-	# after every win.
-	print(micro_game_data.times_won)
+	# micro_game_data.times_won is a counter that starts at zero
+	# the first time u play and and increments after every win.
+	zgarden.difficulty = micro_game_data.times_won
 
 func _on_garden_completed(_zgarden: ZenGarden) -> void:
 	trigger_game_won()

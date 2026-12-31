@@ -1,7 +1,9 @@
+@tool
 class_name Presets
 extends RefCounted
 
 static var CDOT := GardenPattern.new(
+	"cdot",
 	[
 		#012345
 		"      ", #0
@@ -19,6 +21,7 @@ static var CDOT := GardenPattern.new(
 )
 
 static var BORDERLESS := GardenPattern.new(
+	"borderless",
 	[
 		#012345
 		"      ", #0
@@ -36,6 +39,7 @@ static var BORDERLESS := GardenPattern.new(
 )
 
 static var CSQUARE := GardenPattern.new(
+	"csquare",
 	[
 		#012345
 		" ???? ", #0
@@ -53,6 +57,7 @@ static var CSQUARE := GardenPattern.new(
 )
 
 static var EVERYTHING := GardenPattern.new(
+	"everything",
 	[
 		#012345
 		"??????", #0
@@ -71,6 +76,7 @@ static var EVERYTHING := GardenPattern.new(
 
 # special layouts, only available after max-difficulty has been reached (50% chance instead of "everything")
 static var BOXED := GardenPattern.new(
+	"boxed",
 	[
 		#012345
 		"SSSSSS", #0
@@ -88,6 +94,7 @@ static var BOXED := GardenPattern.new(
 )
 
 static var HORIZONTAL := GardenPattern.new(
+	"horizontal",
 	[
 		#012345
 		"SSSSSS", #0
@@ -105,6 +112,7 @@ static var HORIZONTAL := GardenPattern.new(
 )
 
 static var SMALL_BALL := GardenPattern.new(
+	"small_ball",
 	[
 		#012345
 		"S1122S", #0
@@ -122,6 +130,7 @@ static var SMALL_BALL := GardenPattern.new(
 )
 
 static var BIG_BALL := GardenPattern.new(
+	"big_ball",
 	[
 		#012345
 		"11SS22", #0
@@ -139,6 +148,7 @@ static var BIG_BALL := GardenPattern.new(
 )
 
 static var MATRIX_DIAG := GardenPattern.new(
+	"matrix_diag",
 	[
 		#012345
 		"S3S20S", #0
@@ -156,6 +166,7 @@ static var MATRIX_DIAG := GardenPattern.new(
 )
 
 static var OTHER_DIAG := GardenPattern.new(
+	"other_diag",
 	[
 		#012345
 		"S01S3S", #0
@@ -173,6 +184,7 @@ static var OTHER_DIAG := GardenPattern.new(
 )
 
 static var CHESS := GardenPattern.new(
+	"chess",
 	[
 		#012345
 		"S?S?S?", #0
@@ -190,6 +202,7 @@ static var CHESS := GardenPattern.new(
 )
 
 static var BIPARTITE := GardenPattern.new(
+	"bipartite",
 	[
 		#012345
 		"?S?S?S", #0
@@ -207,6 +220,7 @@ static var BIPARTITE := GardenPattern.new(
 )
 
 static var PATCHWORK := GardenPattern.new(
+	"patchwork",
 	[
 		#012345
 		"SSSS22", #0
@@ -224,6 +238,7 @@ static var PATCHWORK := GardenPattern.new(
 )
 
 static var OVERLAP := GardenPattern.new(
+	"overlap",
 	[
 		#012345
 		"33SSSS", #0
@@ -241,6 +256,7 @@ static var OVERLAP := GardenPattern.new(
 )
 
 static var RING := GardenPattern.new(
+	"ring",
 	[
 		#012345
 		"2SSSS0", #0
@@ -258,6 +274,7 @@ static var RING := GardenPattern.new(
 )
 
 static var CROWN := GardenPattern.new(
+	"crown",
 	[
 		#012345
 		"00SS00", #0
@@ -278,24 +295,26 @@ static var CROWN := GardenPattern.new(
 
 # all E and P should face right!
 static var PVZ_LIKE := GardenPattern.new(
+	"pvz_like",
 	[
 		#012345
-		"EPP???", #0
-		"EPP???", #1
-		"EPP???", #2
-		"EPP???"  #3
+		"LPP999", #0
+		"LPP099", #1
+		"LPP999", #2
+		"LPP999"  #3
 	],
 	{
 		"econeflower":    0,
-		"sweed":          10,
+		"sweed":          1,
 		"neaster":        1,
-		"lanceleaf":      1,
+		"lanceleaf":      0,
 		"snowpea2":       0
 	},
 	true
 )
 
 static var SIXTY_NINE := GardenPattern.new(
+	"sixty_nine",
 	[
 		#012345
 		"666999", #0
@@ -314,6 +333,7 @@ static var SIXTY_NINE := GardenPattern.new(
 
 # :3 layout. im not a furry btw, just thought this layout would be funny.
 static var FURRY := GardenPattern.new(
+	"furry",
 	[
 		#012345
 		"11SS00", #0
@@ -332,10 +352,11 @@ static var FURRY := GardenPattern.new(
 
 # magnet shroom, reference to altverz level design contest lmao
 static var METALOVANIA := GardenPattern.new(
+	"metalovania",
 	[
 		#012345
-		"SCPPCS", #0
-		"SCCCCS", #1
+		"SEPPES", #0
+		"SEEEES", #1
 		"SAAAAS", #2
 		"SSLLSS"  #3
 	],
@@ -360,7 +381,7 @@ static var special_layouts: Array[GardenPattern] = [
 ] # total = 16
 
 static func _collect_patterns() -> Array[GardenPattern]:
-	var arr := Array()
+	var arr: Array[GardenPattern] = []
 	arr.append_array(progressive_difficulty)
 	arr.append_array(special_layouts)
 	return arr

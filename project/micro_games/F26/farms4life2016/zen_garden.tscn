@@ -37,7 +37,7 @@ stretch_mode = 5
 
 [node name="PopSound" type="AudioStreamPlayer" parent="Slots" unique_id=257589942]
 stream = SubResource("AudioStreamRandomizer_upx4y")
-volume_db = -2.0
+volume_db = -15.0
 max_polyphony = 4
 
 [node name="WateringStuff" type="Node2D" parent="." unique_id=240282184]
