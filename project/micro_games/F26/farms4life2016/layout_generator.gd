@@ -33,9 +33,9 @@ const _EMPTY = ""
 const LETTERS := {
 	"E": "econeflower2",
 	"S": "sweed",
-	"A": "neaster",
+	"A": "ne_aster",
 	"L": "lanceleaf",
-	"P": "snowpea2",
+	"P": "snowpea",
 }
 
 

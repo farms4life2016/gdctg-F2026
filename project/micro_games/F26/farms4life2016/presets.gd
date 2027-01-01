@@ -14,9 +14,9 @@ static var CDOT := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          1,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       0
+		"snowpea":       0
 	}
 )
 
@@ -32,9 +32,9 @@ static var BORDERLESS := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          5,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       0
+		"snowpea":       0
 	}
 )
 
@@ -50,9 +50,9 @@ static var CSQUARE := GardenPattern.new(
 	{
 		"econeflower":    2,
 		"sweed":          10,
-		"neaster":        2,
+		"ne_aster":        2,
 		"lanceleaf":      2,
-		"snowpea2":       0
+		"snowpea":       0
 	}
 )
 
@@ -68,9 +68,9 @@ static var EVERYTHING := GardenPattern.new(
 	{
 		"econeflower":    4,
 		"sweed":          10,
-		"neaster":        4,
+		"ne_aster":        4,
 		"lanceleaf":      4,
-		"snowpea2":       2
+		"snowpea":       2
 	}
 )
 
@@ -87,9 +87,9 @@ static var BOXED := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          0,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       1
+		"snowpea":       1
 	}
 )
 
@@ -105,9 +105,9 @@ static var HORIZONTAL := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          0,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       1
+		"snowpea":       1
 	}
 )
 
@@ -123,9 +123,9 @@ static var SMALL_BALL := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          0,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       1
+		"snowpea":       1
 	}
 )
 
@@ -141,9 +141,9 @@ static var BIG_BALL := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          0,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       1
+		"snowpea":       1
 	}
 )
 
@@ -159,9 +159,9 @@ static var MATRIX_DIAG := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          0,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       1
+		"snowpea":       1
 	}
 )
 
@@ -177,9 +177,9 @@ static var OTHER_DIAG := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          0,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       1
+		"snowpea":       1
 	}
 )
 
@@ -195,9 +195,9 @@ static var CHESS := GardenPattern.new(
 	{
 		"econeflower":    4,
 		"sweed":          0,
-		"neaster":        4,
+		"ne_aster":        4,
 		"lanceleaf":      4,
-		"snowpea2":       0
+		"snowpea":       0
 	}
 )
 
@@ -213,9 +213,9 @@ static var BIPARTITE := GardenPattern.new(
 	{
 		"econeflower":    4,
 		"sweed":          0,
-		"neaster":        4,
+		"ne_aster":        4,
 		"lanceleaf":      4,
-		"snowpea2":       0
+		"snowpea":       0
 	}
 )
 
@@ -231,9 +231,9 @@ static var PATCHWORK := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          0,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       0
+		"snowpea":       0
 	}
 )
 
@@ -249,9 +249,9 @@ static var OVERLAP := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          0,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       0
+		"snowpea":       0
 	}
 )
 
@@ -267,9 +267,9 @@ static var RING := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          0,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       0
+		"snowpea":       0
 	}
 )
 
@@ -285,9 +285,9 @@ static var CROWN := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          0,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       0
+		"snowpea":       0
 	}
 )
 
@@ -306,9 +306,9 @@ static var PVZ_LIKE := GardenPattern.new(
 	{
 		"econeflower":    0,
 		"sweed":          1,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      0,
-		"snowpea2":       0
+		"snowpea":       0
 	},
 	true
 )
@@ -325,9 +325,9 @@ static var SIXTY_NINE := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          1,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       0
+		"snowpea":       0
 	}
 )
 
@@ -344,9 +344,9 @@ static var FURRY := GardenPattern.new(
 	{
 		"econeflower":    1,
 		"sweed":          0,
-		"neaster":        1,
+		"ne_aster":        1,
 		"lanceleaf":      1,
-		"snowpea2":       0
+		"snowpea":       0
 	}
 )
 
@@ -363,9 +363,9 @@ static var METALOVANIA := GardenPattern.new(
 	{
 		"econeflower":    0,
 		"sweed":          0,
-		"neaster":        0,
+		"ne_aster":        0,
 		"lanceleaf":      0,
-		"snowpea2":       0
+		"snowpea":       0
 	}
 )
 

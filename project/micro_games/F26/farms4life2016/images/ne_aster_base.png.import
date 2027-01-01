@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cejs87dskp5da"
-path="res://.godot/imported/econeflower2_base.png-737bdade5d1880d98688a62c0fc3c8f4.ctex"
+uid="uid://vhacvxiwjhfn"
+path="res://.godot/imported/ne_aster_base.png-2738823ed0103e7259bf4ff4d8785337.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://micro_games/F26/farms4life2016/images/econeflower2_base.png"
-dest_files=["res://.godot/imported/econeflower2_base.png-737bdade5d1880d98688a62c0fc3c8f4.ctex"]
+source_file="res://micro_games/F26/farms4life2016/images/ne_aster_base.png"
+dest_files=["res://.godot/imported/ne_aster_base.png-2738823ed0103e7259bf4ff4d8785337.ctex"]
 
 [params]
 
