@@ -31,7 +31,7 @@ extends RefCounted
 const _EMPTY = ""
 
 const LETTERS := {
-	"E": "econeflower",
+	"E": "econeflower2",
 	"S": "sweed",
 	"A": "neaster",
 	"L": "lanceleaf",
@@ -42,7 +42,7 @@ const LETTERS := {
 static func generate_layout(slots: Array[Array], difficulty: int) -> void:
 	# for testing, just replace _pick_pattern with a hardcoded preset
 	# fill_slots(slots, _pick_pattern(difficulty))
-	fill_slots(slots, Presets.SIXTY_NINE)
+	fill_slots(slots, Presets.EVERYTHING)
 
 
 static func _pick_pattern(difficulty: int) -> GardenPattern:
