@@ -20,8 +20,6 @@ var _splash_time := 0.0
 var _water_volume := 0.0  # this must be init to zero or else u will hear
 # water sounds (that fade to 0) when the game starts
 
-var _previous_mouse_mode: Input.MouseMode
-
 # for visualizing watering can range and other debug stuff
 var debug_mode := StaticVars.debug_mode:
 	set(value):
@@ -39,23 +37,16 @@ var difficulty := 0
 func _ready() -> void:
 	_build_splashes()
 	_build_slots()
-	LayoutGenerator.generate_layout(slots, difficulty)
+	# LayoutGenerator.generate_layout(slots, difficulty)
 	
 	_f3overlay.z_index = 20  # draw on top of the slots
 	_f3overlay.draw.connect(_draw_debug)
 	
-	# this might be overkill. just unhide the mouse at the end of the game!
-	if not Engine.is_editor_hint():
-		_previous_mouse_mode = Input.mouse_mode
-		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
-
-# this assumes that GDC:TG destroys the microgame on-exit.
-# alternatively, give the cursor back on-win if this doesn't work!
-func _exit_tree() -> void:
-	if not Engine.is_editor_hint():
-		Input.mouse_mode = _previous_mouse_mode
-
+func start(p_difficulty: int = 0) -> void:
+	difficulty = p_difficulty
+	LayoutGenerator.generate_layout(slots, difficulty)
+	
 
 # returns (x,y) of top leftmost slot?
 func _first_slot_position() -> Vector2:
@@ -90,22 +81,26 @@ func _layout_slots() -> void:
 		for col in Constants.COLS:
 			slots[row][col].position = first + Constants.SLOT_SPACING * Vector2(col, row)
 
-	
-func _unhandled_input(event: InputEvent) -> void:
-	
-	# keyboard inputs (can turn off during release!)
-	if event is InputEventKey and event.pressed and not event.echo:
-		
-		# press F12 to take a screenshot
-		if event.keycode == KEY_F12:
-			await RenderingServer.frame_post_draw
-			var img = get_viewport().get_texture().get_image()
-			img.save_png("user://screenshot_%d.png" % Time.get_unix_time_from_system())
-			print("Screenshot saved: ", img.get_size())
-		
-		# press F3 to toggle debug mode
-		elif event.keycode == KEY_F3:
-			debug_mode = not debug_mode
+# TODO: COMMENT OUT THIS FUNCTION BEFORE SUBMITTING!
+#func _unhandled_input(event: InputEvent) -> void:
+	#
+	## keyboard inputs (can turn off during release!)
+	#if event is InputEventKey and event.pressed and not event.echo:
+		#
+		## press F12 to take a screenshot
+		#if event.keycode == KEY_F12:
+			#await RenderingServer.frame_post_draw
+			#var img = get_viewport().get_texture().get_image()
+			#img.save_png("user://screenshot_%d.png" % Time.get_unix_time_from_system())
+			#print("Screenshot saved: ", img.get_size())
+		#
+		## press F3 to toggle debug mode
+		#elif event.keycode == KEY_F3:
+			#debug_mode = not debug_mode
+			#
+		## press 'S' to generate a layout
+		#elif event.keycode == KEY_S:
+			#start()
 
 func _build_splashes() -> void:
 	var mat := ShaderMaterial.new()

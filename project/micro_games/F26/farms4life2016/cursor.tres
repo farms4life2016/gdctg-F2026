@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CursorSetting" format=3 uid="uid://1kphch6r311d"]
+
+[ext_resource type="Texture2D" uid="uid://dcg7gg5aoorg7" path="res://micro_games/F26/farms4life2016/images/empty.png" id="1_p31bs"]
+[ext_resource type="Script" uid="uid://tlga5ptiqscd" path="res://main/micro_game_interface/services/cursor_settings.gd" id="2_k1dgr"]
+
+[resource]
+script = ExtResource("2_k1dgr")
+images = Dictionary[int, Resource]({
+0: ExtResource("1_p31bs")
+})
+metadata/_custom_type_script = "uid://tlga5ptiqscd"

@@ -31,7 +31,7 @@ extends RefCounted
 const _EMPTY = ""
 
 const LETTERS := {
-	"E": "econeflower2",
+	"E": "econeflower",
 	"S": "sweed",
 	"A": "ne_aster",
 	"L": "lanceleaf",
@@ -41,15 +41,16 @@ const LETTERS := {
 
 static func generate_layout(slots: Array[Array], difficulty: int) -> void:
 	# for testing, just replace _pick_pattern with a hardcoded preset
-	# fill_slots(slots, _pick_pattern(difficulty))
-	fill_slots(slots, Presets.EVERYTHING)
+	# print("PRNG seed: %d" % StaticVars.rng_seed)
+	fill_slots(slots, _pick_pattern(difficulty))
+	#fill_slots(slots, Presets.all_patterns[difficulty % Presets.all_patterns.size()])
 
 
 static func _pick_pattern(difficulty: int) -> GardenPattern:
 	# for the first few rounds, go through the 'learning' presets.
 	# 2 games on each learning preset
 	@warning_ignore("integer_division")
-	var learning := difficulty / 2
+	var learning := difficulty # / 2
 	if (learning < Presets.progressive_difficulty.size()):
 		return Presets.progressive_difficulty[learning]
 
@@ -63,6 +64,7 @@ static func _pick_pattern(difficulty: int) -> GardenPattern:
 
 
 static func fill_slots(slots: Array[Array], pattern: GardenPattern) -> void:
+	# print("Generating pattern: %s" % pattern.name)
 
 	# find the distinct digits
 	var low: Array = []

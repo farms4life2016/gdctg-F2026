@@ -1,14 +1,18 @@
 [gd_resource type="Resource" script_class="MicroGameInfo" format=3 uid="uid://cve1dff8jh5ga"]
 
 [ext_resource type="Script" uid="uid://dciiueikp53p7" path="res://main/micro_game_interface/micro_game_info.gd" id="1_8or26"]
+[ext_resource type="Resource" uid="uid://1kphch6r311d" path="res://micro_games/F26/farms4life2016/cursor.tres" id="1_278le"]
 [ext_resource type="PackedScene" uid="uid://dci6gufx6jch6" path="res://micro_games/F26/farms4life2016/microgame.tscn" id="1_v3e1l"]
+[ext_resource type="Texture2D" uid="uid://e5ccl1wgcx3r" path="res://micro_games/F26/farms4life2016/images/thumbnail.png" id="3_tgbak"]
 
 [resource]
 script = ExtResource("1_8or26")
+thumbnail = ExtResource("3_tgbak")
 title = "Butterfly Gardening"
 authors = "farms4life2016"
 description = "Participate in some gardening work to maintain your Monarch Waystation! This educational microgame showcases some easy-to-grow plants that benefit Monarch butterflies in Ontario. (Non-fictional plants depicted: swamp milkweed, eastern purple coneflower, lanceleaf tickseed, New England aster.)"
 instruction = "Water all garden plants!"
 game_scene = ExtResource("1_v3e1l")
 control_format = 0
+curser_settings = ExtResource("1_278le")
 metadata/_custom_type_script = "uid://dciiueikp53p7"
